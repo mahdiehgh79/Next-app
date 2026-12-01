@@ -19,10 +19,10 @@ const getComments = ({
 };
 
 export const useCourseComments = ({ params }: GetCommentsOptions) => {
-  const { data } = useQuery<CourseCommentList>({
+  const { data, isLoading } = useQuery<CourseCommentList>({
     queryKey: ["courseComments", params.slug, params.page],
     queryFn: () => getComments({ params }),
   });
 
-  return { data };
+  return { data, isLoading };
 };

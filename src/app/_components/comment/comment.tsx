@@ -1,6 +1,5 @@
 import React from "react";
 import { Avatar } from "../avatar";
-import { API_URL } from "@/configs/global";
 import { Rating } from "../rating/rating";
 import { CommentProps } from "./comment.types";
 

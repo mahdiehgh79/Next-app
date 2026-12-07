@@ -9,6 +9,8 @@ import { Accordion as AccordionType } from "@/types/accordion";
 import CourseComments from "./_components/comments/course-comments";
 import { CourseChapter } from "@/types/course-chapter.interface";
 import { CourseCurriculum } from "./_components/curriculum/course-curriculum";
+import { VideoPlayer } from "@/app/_components/video-player";
+import Image from "next/image";
 
 export async function generateStaticParams() {
   const slugs = await fetch(
@@ -39,7 +41,7 @@ export default async function CourseDetails({
 }) {
   const { slug } = await params;
 
-  const courseData = await getCourse(slug);
+  const courseData = getCourse(slug);
   const courseCurriculumData = getCurriculum(slug);
   const [course, courseCurriculum] = await Promise.all([
     courseData,
@@ -73,12 +75,27 @@ export default async function CourseDetails({
       <div className="col-span-10 xl:col-span-7">
         <h1 className="text-center xl:text-right text-2xl lg:text-3xl xl:text-4xl font-black leading-10">
           {course.title}
-        </h1>
+        </h1>{" "}
+        m
         <h2 className="mt-4 text-center xl:text-right text-lg  leading-9">
           {course.subTitle}
         </h2>
-
-        <div className=" mt-5">Video Player Component</div>
+        <div className=" mt-5">
+          {course.videoUrl ? (
+            <VideoPlayer
+              src={course.videoUrl}
+              poster={`https://react-architecture.darkube.ir/api/picture/${course.coverImageId}`}
+            />
+          ) : (
+            <Image
+              src={`https://react-architecture.darkube.ir/api/picture/${course.coverImageId}`}
+              alt={course.title}
+              width={550}
+              height={327}
+              className="w-full"
+            />
+          )}
+        </div>
       </div>
       <div className="col-span-10 xl:col-span-3 ">
         <CourseAside {...course} />

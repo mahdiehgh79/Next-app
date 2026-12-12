@@ -2,6 +2,7 @@ import "./globals.css";
 import { Header } from "./_components/header/header";
 import { Footer } from "./_components/footer/footer";
 import QueryProvider from "@/providers/react-query-provider";
+import NextTopLoader from "nextjs-toploader";
 
 import { Figtree } from "next/font/google";
 // import localFont from "next/font/local";
@@ -61,6 +62,8 @@ export default function RootLayout({
       suppressHydrationWarning
     >
       <body className="min-h-screen grid grid-rows-[80px_1fr_auto] bg-primary dark:bg-base-100 dark:text-base-content">
+        <NextTopLoader showSpinner={false} color="var(--color-primary)" />
+
         <QueryProvider>
           <Header />
           <main>{children}</main>

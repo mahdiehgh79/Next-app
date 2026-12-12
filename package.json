@@ -18,6 +18,7 @@
     "classnames": "^2.5.1",
     "colord": "^2.9.3",
     "next": "16.2.6",
+    "nextjs-toploader": "^3.9.17",
     "react": "19.2.4",
     "react-dom": "19.2.4",
     "react-intersection-observer": "^11.0.1"
